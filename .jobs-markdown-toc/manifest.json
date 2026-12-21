@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": [
+    ".github/Distribution/README.md",
     "README.md",
     "TODO/TODO.md",
     "代码/README.md",
@@ -30,6 +31,7 @@
     "部署/中继/README.md",
     "需求/README.md",
     "需求/项目需求与开发评审/README.md",
+    "项目相关报告/资产盘点/README.md",
     ".jobs-markdown-toc/README.md"
   ],
   "countOnly": []

@@ -1,0 +1,103 @@
+name: Product CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  presenter:
+    name: macOS presenter and iOS simulator
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile the helper and verify its non-interactive contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          package='代码/项目依赖/JobsRemoteKits/代码/项目代码/Packages/MacOS'
+          swift --version
+          swift test --package-path "$package"
+          swift build --package-path "$package" -c release
+          test -x "$package/.build/release/JobsPresenter"
+
+      - name: Check iOS routing and build the unsigned simulator application
+        shell: bash
+        run: |
+          set -euo pipefail
+          node 测试/客户端/Check.mjs ios
+          xcodebuild -project 代码/项目代码/iOS/JobsRemote.xcodeproj -scheme JobsRemote \
+            -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/JobsRemote-iOS" CODE_SIGNING_ALLOWED=NO build
+          test -x "$RUNNER_TEMP/JobsRemote-iOS/Build/Products/Debug-iphonesimulator/JobsRemote.app/JobsRemote"
+
+  product:
+    name: Web product
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: '1.95.0'
+      LLVM_HOME: /usr/lib/llvm-18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 测试/中继/go.mod
+          cache: false
+      - name: Prepare WebAssembly, Chrome and the locked site tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-18 llvm-18 libarchive-tools unzip fonts-noto-cjk
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          rustup target add --toolchain "$RUSTUP_TOOLCHAIN" wasm32-unknown-unknown
+          rustc -vV
+          "$LLVM_HOME/bin/clang++" --version
+          chrome="$(command -v google-chrome)"
+          "$chrome" --version
+          echo "CHROME=$chrome" >> "$GITHUB_ENV"
+          node --version
+          go version
+          (cd 代码/项目依赖/JobsRemoteKits/官网 && npm ci --ignore-scripts --no-audit --no-fund)
+      - name: Check platform entries and compile the unsigned Android application
+        shell: bash
+        run: |
+          set -euo pipefail
+          node 测试/客户端/Check.mjs android
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+          node 代码/项目代码/Android/Build.mjs "$RUNNER_TEMP/JobsRemote-Android"
+          test -s "$RUNNER_TEMP/JobsRemote-Android/JobsRemote-unsigned.apk"
+      - name: Build, extract and exercise the product with a local relay
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test .github/Distribution/release.test.mjs
+          node .github/Distribution/build.mjs "$RUNNER_TEMP/packages-product"
+      - name: Hand the verified product to the release job
+        if: inputs.release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-product
+          path: ${{ runner.temp }}/packages-product/*.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
