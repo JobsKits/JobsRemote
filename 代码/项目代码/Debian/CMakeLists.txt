@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21)
+project(JobsRemoteDebian LANGUAGES CXX)
+if(NOT (CMAKE_SYSTEM_NAME STREQUAL "Linux"))
+    message(FATAL_ERROR "Choose a Debian target toolchain")
+endif()
+set(JR_PLATFORM "Debian")
+include(../DesktopCommon/Desktop.cmake)

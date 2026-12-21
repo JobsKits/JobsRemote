@@ -1,0 +1,39 @@
+# JobsRemote | coturn 4.7.0 option syntax | test only
+# Keep this template offline. No listener is enabled as shipped.
+# After replacing all placeholders in a private copy, remove ONLY no-tls.
+no-tls
+no-udp
+no-tcp
+no-dtls
+no-tcp-relay
+no-cli
+no-stun
+no-multicast-peers
+
+# One dedicated host with a directly assigned public IPv4, no NAT.
+listening-ip={{RELAY_PUBLIC_IPV4}}
+relay-ip={{RELAY_PUBLIC_IPV4}}
+tls-listening-port=5349
+min-port=49160
+max-port=49223
+realm={{RELAY_FQDN}}
+cert={{FULL_CHAIN_PEM_PATH}}
+pkey={{PRIVATE_KEY_PEM_PATH}}
+no-tlsv1_1
+
+# Render the secret from the same protected source as JR_TURN_SECRET.
+use-auth-secret
+rest-api-separator=:
+static-auth-secret={{JR_TURN_SECRET}}
+
+# Both browsers must use this relay. Allow only its public address.
+# Also restrict the UDP destination port range at the host firewall.
+denied-peer-ip=0.0.0.0-255.255.255.255
+denied-peer-ip=::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+allowed-peer-ip={{RELAY_PUBLIC_IPV4}}
+
+# Allocation counts, then bytes per second in each direction.
+user-quota=4
+total-quota=16
+max-bps=1000000
+bps-capacity=16000000

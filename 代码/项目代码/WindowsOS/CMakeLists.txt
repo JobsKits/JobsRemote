@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21)
+project(JobsRemoteWindowsOS LANGUAGES CXX)
+if(NOT (WIN32))
+    message(FATAL_ERROR "Choose a WindowsOS target toolchain")
+endif()
+set(JR_PLATFORM "WindowsOS")
+include(../DesktopCommon/Desktop.cmake)

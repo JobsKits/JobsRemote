@@ -1,0 +1,44 @@
+{
+  "environment": "simulator",
+  "version": "27.3",
+  "config": "Debug arm64",
+  "xcode": "27.3 (27C47)",
+  "appearances": [
+    "light",
+    "dark"
+  ],
+  "testHost": "JobsRemoteProbe",
+  "total": 24,
+  "checks": [
+    "native.idle",
+    "native.view",
+    "native.noImplicitGrant",
+    "native.deny",
+    "native.request",
+    "native.accept",
+    "native.replay",
+    "native.isolation",
+    "native.revoke",
+    "native.stale",
+    "native.revision",
+    "native.expiry",
+    "native.stop",
+    "native.center",
+    "native.edge",
+    "native.outside",
+    "wasm.ready",
+    "wasm.viewer",
+    "wasm.deny",
+    "wasm.center",
+    "wasm.revoke",
+    "wasm.renew",
+    "wasm.expiry",
+    "wasm.stop"
+  ],
+  "result": "passed",
+  "sourceSHA256": {
+    "embedded": "e445741989add6512d80161eb9d48b879b1ae8ec15f445f6613b89b5af6e18f3",
+    "apple": "f1a7fe4ff978d0634dd992be30d28fbf805d6882f9e108a90bb70057532337a6",
+    "checks": "5860ad6a14dca4e9698dbb3ff2814ed34702c2da998a73aa9df2c551f5fbe330"
+  }
+}

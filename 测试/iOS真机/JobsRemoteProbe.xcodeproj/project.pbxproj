@@ -1,0 +1,361 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D72F8BE86431B8C30CF62F3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 51634493F1160E065380E25D /* Foundation.framework */; };
+		5722915A8746B5D9A7DC6D04 /* JobsRemoteKits in Frameworks */ = {isa = PBXBuildFile; productRef = 5FFEA6A01CF69628F6EAC263 /* JobsRemoteKits */; };
+		5CFCD70D3C607B4182C5D06A /* ProbeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 815F994577D589B650C78175 /* ProbeView.swift */; };
+		76DAF76ED08D12F2614CAAAA /* DeviceChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9656A4082242103ADC0682C3 /* DeviceChecks.swift */; };
+		9165048590AF5C4DC723E2F6 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = E7EBDA6DC045BAB4DF22E951 /* index.html */; };
+		F13D02882B44596C9D93A39A /* JobsRemoteProbeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD09C7F0F1D11F4DBFF91418 /* JobsRemoteProbeApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		51634493F1160E065380E25D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		633222094D5542D11D3D4F63 /* JobsRemoteProbe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobsRemoteProbe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		815F994577D589B650C78175 /* ProbeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProbeView.swift; sourceTree = "<group>"; };
+		9656A4082242103ADC0682C3 /* DeviceChecks.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceChecks.swift; sourceTree = "<group>"; };
+		BD09C7F0F1D11F4DBFF91418 /* JobsRemoteProbeApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JobsRemoteProbeApp.swift; sourceTree = "<group>"; };
+		E7EBDA6DC045BAB4DF22E951 /* index.html */ = {isa = PBXFileReference; includeInIndex = 1; name = index.html; path = "../../代码/项目依赖/JobsRemoteKits/代码/接入示例/Web/Embedded/index.html"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FDD2C6B2D787D8726B5C3AC6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D72F8BE86431B8C30CF62F3 /* Foundation.framework in Frameworks */,
+				5722915A8746B5D9A7DC6D04 /* JobsRemoteKits in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		900CEA1994F0B09AA54209C0 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D86D9F8B0E29862ABBC16B18 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		BB2E5973CBF68CBD5154B0CF = {
+			isa = PBXGroup;
+			children = (
+				C7BCE7FD1E17CAFD6C23C73E /* Products */,
+				900CEA1994F0B09AA54209C0 /* Frameworks */,
+				BD09C7F0F1D11F4DBFF91418 /* JobsRemoteProbeApp.swift */,
+				815F994577D589B650C78175 /* ProbeView.swift */,
+				9656A4082242103ADC0682C3 /* DeviceChecks.swift */,
+				E7EBDA6DC045BAB4DF22E951 /* index.html */,
+			);
+			sourceTree = "<group>";
+		};
+		C7BCE7FD1E17CAFD6C23C73E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				633222094D5542D11D3D4F63 /* JobsRemoteProbe.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D86D9F8B0E29862ABBC16B18 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				51634493F1160E065380E25D /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2326807BD4A27CE484E03FF3 /* JobsRemoteProbe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 87A1E4C8C55FBAA0E29376AF /* Build configuration list for PBXNativeTarget "JobsRemoteProbe" */;
+			buildPhases = (
+				CAB5AA3333C899A559BC9473 /* Sources */,
+				FDD2C6B2D787D8726B5C3AC6 /* Frameworks */,
+				9CB696B324E725DD27FA5392 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JobsRemoteProbe;
+			packageProductDependencies = (
+				5FFEA6A01CF69628F6EAC263 /* JobsRemoteKits */,
+			);
+			productName = JobsRemoteProbe;
+			productReference = 633222094D5542D11D3D4F63 /* JobsRemoteProbe.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C7AF77D141B7B0E7D2EF817B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = D062F576093C43449843A283 /* Build configuration list for PBXProject "JobsRemoteProbe" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = BB2E5973CBF68CBD5154B0CF;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				2A51FBE3C71F3541D60BF26C /* XCLocalSwiftPackageReference "Apple" */,
+			);
+			preferredProjectObjectVersion = 100;
+			productRefGroup = C7BCE7FD1E17CAFD6C23C73E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2326807BD4A27CE484E03FF3 /* JobsRemoteProbe */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9CB696B324E725DD27FA5392 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9165048590AF5C4DC723E2F6 /* index.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CAB5AA3333C899A559BC9473 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F13D02882B44596C9D93A39A /* JobsRemoteProbeApp.swift in Sources */,
+				5CFCD70D3C607B4182C5D06A /* ProbeView.swift in Sources */,
+				76DAF76ED08D12F2614CAAAA /* DeviceChecks.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		49240C092E899783D4A64AB0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		94FF9F2F77F85D32CD7EB5A3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "JobsRemote Test";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jobs.jobsremote.hardwareprobe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9C3B3DFBE9C232FD89912B5E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9CC8B658F41318EA62567852 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "JobsRemote Test";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jobs.jobsremote.hardwareprobe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		87A1E4C8C55FBAA0E29376AF /* Build configuration list for PBXNativeTarget "JobsRemoteProbe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				94FF9F2F77F85D32CD7EB5A3 /* Release */,
+				9CC8B658F41318EA62567852 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D062F576093C43449843A283 /* Build configuration list for PBXProject "JobsRemoteProbe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				49240C092E899783D4A64AB0 /* Debug */,
+				9C3B3DFBE9C232FD89912B5E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2A51FBE3C71F3541D60BF26C /* XCLocalSwiftPackageReference "Apple" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../../代码/项目依赖/JobsRemoteKits/代码/项目代码/Packages/Apple";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5FFEA6A01CF69628F6EAC263 /* JobsRemoteKits */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A51FBE3C71F3541D60BF26C /* XCLocalSwiftPackageReference "Apple" */;
+			productName = JobsRemoteKits;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C7AF77D141B7B0E7D2EF817B /* Project object */;
+}

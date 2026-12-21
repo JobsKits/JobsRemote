@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21)
+project(JobsRemoteMacOS LANGUAGES CXX)
+if(NOT (APPLE))
+    message(FATAL_ERROR "Choose a MacOS target toolchain")
+endif()
+set(JR_PLATFORM "MacOS")
+include(../DesktopCommon/Desktop.cmake)

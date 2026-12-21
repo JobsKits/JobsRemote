@@ -1,0 +1,5 @@
+find_package(Qt6 6.8 REQUIRED COMPONENTS Network)
+add_executable(JobsRemoteProbe "${CMAKE_CURRENT_LIST_DIR}/Service.cpp")
+target_compile_features(JobsRemoteProbe PRIVATE cxx_std_17)
+target_include_directories(JobsRemoteProbe PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../../项目代码/DesktopCommon")
+target_link_libraries(JobsRemoteProbe PRIVATE Qt6::Network)

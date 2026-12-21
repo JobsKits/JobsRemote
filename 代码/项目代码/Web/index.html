@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屏幕协作 · JobsRemote</title>
+<link rel="stylesheet" href="/sdk/View.css">
+<link rel="icon" href="/Mark.svg">
+<script type="module" src="./App.mjs"></script></head>
+<body><header><a href="/"><img src="/Mark.svg" width="32" height="32" alt="">JobsRemote</a><a href="/demo/">本机演练 ↗</a></header><main>
+<div id="room"><h1 id="headline">一起看，一起解决</h1>
+<p id="hint">只和信任的人共享。对方打开邀请后，你可以核对数字，再决定是否开始传输。</p>
+<section>
+<label id="access" hidden>发起共享需要访问密钥 <input type="password" id="hostKey" autocomplete="off" maxlength="512"></label>
+<article id="presenter" hidden><h2>共享 Mac 上的 PDF</h2><p>只选择“预览”中的目标窗口。核对数字后才能观看，翻页和滚动需要在 Mac 浮窗另行允许。切换文档前请先停止共享。</p><button id="pdf">选择预览窗口</button></article>
+<div id="stage">
+<article><h2>让对方看我的屏幕</h2><p>你来选择窗口、标签页或屏幕。对方仅能观看，不会收到摄像头和麦克风内容。</p><button id="screen">共享屏幕</button></article>
+<article><h2>试一试远程协助</h2><p>在练习桌面中体验授权与收回。对方可以移动画布光标，不能操作你的电脑。</p><button id="practice">共享练习桌面</button></article></div>
+<div class="bar" id="invite" hidden><input aria-label="一次性邀请链接" id="link" readonly><button id="copy">复制邀请链接</button></div>
+<div id="confirm" hidden><small>请通过通话或当面核对双方数字</small><div id="code"></div></div>
+<canvas width="960" height="540" hidden aria-label="练习桌面"></canvas>
+<video autoplay muted playsinline hidden aria-label="共享画面"></video>
+<div class="actions" id="navigation" hidden>
+<button data-nav="previous">上一页</button><button data-nav="next">下一页</button>
+<button class="alt" data-nav="up">向上滚动</button><button class="alt" data-nav="down">向下滚动</button>
+</div>
+<aside id="status" role="status">邀请仅供一人使用，两分钟内完成连接。</aside>
+<small id="route" class="tag" hidden></small>
+<div class="actions">
+<button id="join" hidden>请求观看</button><button id="allow" hidden>允许观看</button>
+<button id="ask" hidden>申请控制</button><button id="grant" hidden>允许控制 30 秒</button>
+<button id="deny" class="alt" hidden>拒绝控制</button><button id="revoke" hidden>收回控制</button>
+<button id="stop" hidden class="danger">停止共享</button>
+</div></section>
+<nav><a href="/demo/">先在本机练习</a><a href="/">了解 JobsRemote ↗</a></nav></div>
+</main></body></html>

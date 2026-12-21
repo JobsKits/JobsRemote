@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="教家人改设置，或与同事一起排查问题。选好窗口，发出邀请，确认对方身份后再分享。">
+<title>JobsRemote · 屏幕共享与远程协助</title>
+<link rel="icon" href="./Mark.svg"><link rel="stylesheet" href="./Style.css">
+<script src="./App.js" defer></script>
+</head>
+<body id="top" class="product">
+<header><div class="wrap row">
+<a class="logo" href="#top"><img width="36" height="36" alt="" src="./Mark.svg">JobsRemote</a>
+<nav><a href="#steps">使用方法</a><a href="#quick">能做什么</a><a href="#architecture">技术说明</a></nav>
+<a class="peer" href="/kits/">JobsRemoteKits <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="intro">
+    <h1>共享你的屏幕，<br>由你决定何时停。</h1><p>教家人改设置，或与同事一起排查问题。选好窗口，发出邀请，确认对方身份后再分享。</p>
+    <div class="actions"><a class="cta" href="/app/">打开网页体验版 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="secondary" href="#quick">能做什么</a></div>
+    <small>普通共享只看。Mac 上的 PDF 翻页需要单独启动助手并授权。</small>
+  </div>
+  <div class="model">
+    <div class="stage" role="group" tabindex="0" aria-label="三维示意图，拖动或方向键旋转，Home 复位，空格切换">
+      <div class="fallback" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="picker" role="group" aria-label="切换示意图"><button aria-pressed="true">共享画面</button><button aria-pressed="false">练习控制</button><button aria-pressed="false">收回控制</button></div>
+    <small id="status" role="status">静态示意图</small>
+  </div>
+</div></section>
+<section id="steps"><div class="wrap">
+  <h2>从邀请到看见，只需三步</h2><p>先用练习桌面试一次，不必展示自己的文件。</p>
+  <ol><li><span>01</span><h3>选择分享内容</h3><p>打开体验版，选「共享屏幕」并在浏览器里确认窗口，或选「共享练习桌面」试用。</p></li><li><span>02</span><h3>邀请一个人</h3><p>复制一次性邀请链接，私下发给对方。对方打开链接后，先请求观看。</p></li><li><span>03</span><h3>亲自点允许</h3><p>确认对面是你邀请的人，再允许观看。结束时停止共享，画面就会断开。</p></li></ol>
+</div></section>
+<section id="quick"><div class="wrap columns">
+  <div><h2>能做什么</h2><p>看屏、帮忙和停止，分别由谁决定？</p><a class="cta" href="/app/">打开网页体验版 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+  <div><details open><summary>对方能操作我的电脑吗？</summary><p>普通共享只能看。需要对方帮忙翻页时，可单独启动 Mac 演示助手，选择“预览”中的 PDF。你在电脑上确认后，对方可翻页和滚动 30 秒。随时收回，画面继续。</p></details><details><summary>我不想把整块屏幕给别人看。</summary><p>在浏览器里只选需要展示的窗口。确认前请先检查内容，收起可能弹出私人信息的通知。取消选择就不会开始共享。</p></details><details><summary>手机和电脑都能用吗？</summary><p>目前提供浏览器体验版，请用两端浏览器实测。手机能否发起屏幕共享取决于浏览器支持。下列原生端属于规划范围，尚未在这里提供安装包。</p></details><details><summary>客户支持团队怎么接入？</summary><p>可用 JobsRemoteKits 在自己的产品中接入共享会话。先打开独立演示，验证授权、收回和停止，再评估具体平台。</p></details>
+  <h3>原生端规划</h3><p>iOS、Android、鸿蒙<br>WindowsOS、MacOS、Debian、AlibabaCloudLinux、RockyLinux、Ubuntu</p></div>
+</div></section>
+<section id="architecture"><div class="wrap columns">
+  <div><h2>技术说明</h2><p>浏览器用 WebRTC 传输画面和操作。配置中继后，直连不通时可以经中继建立连接。会话中会显示实际路径。跨公网连通性还需单独验证。</p><a href="#databases">数据库与版本</a></div>
+  <div><div class="figure"><h3>画面传输</h3>
+    <div class="view" tabindex="0" role="group" aria-label="画面传输，加减键缩放，方向键平移，Home 复位">
+      <div class="flow"><b>共享端</b><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg><b>WebRTC</b><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg><b>观看端</b></div>
+    </div><div class="tools"><button aria-label="缩小">−</button><button>适屏</button><button aria-label="放大">＋</button></div></div>
+  <div class="figure"><h3>本地运行</h3>
+    <div class="view" tabindex="0" role="group" aria-label="本地运行，加减键缩放，方向键平移，Home 复位">
+      <div class="flow"><b>启动服务</b><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg><b>打开官网</b><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg><b>网页体验版</b></div>
+    </div><div class="tools"><button aria-label="缩小">−</button><button>适屏</button><button aria-label="放大">＋</button></div></div>
+  <p>在 JobsRemote 根目录运行 <code>node 部署/Serve.mjs</code>，使用终端显示的本机地址。跨设备分享屏幕需另行配置可信 HTTPS 和网络访问。</p>
+  </div>
+</div></section>
+
+<section id="databases"><div class="wrap columns">
+  <h2>数据库与版本</h2><div>
+    <h3>浏览器与服务端</h3>
+    <p>官网静态展示，无需账号或业务数据库。体验版信令只在服务内存中短期保存，不持久化邀请。画面和输入不交给信令服务保存。调试指标仅在内存中。</p>
+    <h3>依赖与适用范围</h3>
+    <p>官网三维模型使用 <a href="./THREE.txt">Three.js 0.180.0</a>。WebRTC 引擎版本由浏览器决定。原生移动端与桌面端的存储、版本和权限随各端另行验证。</p>
+  </div>
+</div></section>
+</main>
+<footer id="bottom"><div class="wrap row"><a class="logo" href="#top"><img width="36" height="36" alt="" src="./Mark.svg">JobsRemote</a><a href="/kits/">JobsRemoteKits</a><a href="/app/">打开网页体验版</a></div></footer>
+<aside aria-label="页面定位" hidden><a href="#top" aria-label="回到顶部"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a href="#bottom" aria-label="到底部"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></aside>
+</body></html>

@@ -1,0 +1,41 @@
+{
+  "environment": "iOS Safari",
+  "device": "iPhone 13",
+  "checks": [
+    "rtc.ready",
+    "rtc.decode",
+    "rtc.viewer",
+    "rtc.request",
+    "rtc.deny",
+    "rtc.retry",
+    "rtc.grant",
+    "rtc.accepted",
+    "rtc.frameChanged",
+    "rtc.revoke",
+    "rtc.stale",
+    "rtc.stop",
+    "wasm.ready",
+    "wasm.viewer",
+    "wasm.deny",
+    "wasm.center",
+    "wasm.revoke",
+    "wasm.renew",
+    "wasm.expiry",
+    "wasm.stop"
+  ],
+  "sourceSHA256": {
+    "../../JobsRemoteKits/Packages/Web/Desk.mjs": "ab57facc6afe087e61faf1cab78cdb5b90e4647ad10b72e467adeb235423a753",
+    "../../JobsRemoteKits/Packages/Web/Session.mjs": "5df2d9b3665dec91779c2303d5b29b562f54d08eff581300636affaa03d74ee6",
+    "../../JobsRemoteKits/Core/Dist/remote.wasm": "4d65a3220b4583c01544486925d79e4a53318174a226c2e4ba5541275d211ca5",
+    "../../JobsRemoteKits/Demo/Demo.mjs": "6ea5a953204af1da8fe145017f0d6c0eb04f1cd5cbaf61320d1281b39aa7abf7",
+    "../../JobsRemoteKits/Packages/Web/Peer.mjs": "2f869ed43edd9b833bdd896dbe3dbfd95a492e67b5c8c715b02184f560198baa",
+    "../../JobsRemoteKits/Demo/index.html": "46f41941863133a7f915863c0d80191a0213d76e4751bebfcc0d1d0e6cb36cff",
+    "../../JobsRemoteKits/Packages/Web/View.css": "133beb2d2eeba48e968a64739cceabe77a15fea3900d0e92ff8ac4659f84624e",
+    "../../JobsRemoteKits/Site/Mark.svg": "37456bb8643f76bbdf3ec7712489f5a86e1df97ff3566d0e80c365b99610c5d2",
+    "../../JobsRemoteKits/Demo/Embedded/index.html": "e445741989add6512d80161eb9d48b879b1ae8ec15f445f6613b89b5af6e18f3",
+    "DeviceChecks.swift": "5860ad6a14dca4e9698dbb3ff2814ed34702c2da998a73aa9df2c551f5fbe330"
+  },
+  "version": "27.4",
+  "browser": "Safari 27.4",
+  "result": "passed"
+}
