@@ -36,7 +36,7 @@ const generated = [
 const inputs = [
   ...group(kit + '/Core', 'Build.mjs Include/JobsRemoteKits.h Sources/Session.rs Sources/Mapping.cpp'),
   ...group(examples + '/Web', 'BuildEmbedded.mjs Source/Offline.html'),
-  ...group(kitSite, 'build.mjs Src/App.js Src/Page.mjs Src/Style.css Src/Scene.js')
+  ...group(kitSite, 'build.mjs Src/App.js Src/Page.mjs Src/Engineering.mjs Src/Style.css Src/Scene.js')
 ]
 const checks = [
   kit + '/Core/Tests/Wasm.mjs',

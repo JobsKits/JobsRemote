@@ -28,10 +28,10 @@
 | 客户端 | 入口 | 验证范围 |
 | --- | --- | --- |
 | PC 浏览器 | [Web](./Web/App.mjs) | Chrome 真实标签页共享、练习、直连和回环中继 |
-| iOS | [SwiftUI 与 WKWebView](./iOS/JobsRemoteApp.swift) | iPhone 17 模拟器安装、启动、明暗切换和地址单测。真机会话待验 |
+| iOS | [SwiftUI 与 WKWebView](./iOS/JobsRemoteApp.swift) | iPhone 17 模拟器启动与明暗切换、地址单测、ARM64 设备编译通过。[真机 Safari 20 项通过](../../测试/iOS真机/README.md#safari)。临时签名版在 iPhone 13 两次启动成功，原始标识签名和跨设备会话待验 |
 | Android | [Java 与 WebView](./Android/RemoteActivity.java) | 最低 API 29，目标 API 36。地址单测和未签名 APK，设备待验 |
 | 鸿蒙 | [ArkUI 与 ArkWeb](./HarmonyOS/entry/src/main/ets/pages/Index.ets) | API 12 起，SDK 26 编译未签名 HAP。设备待验 |
-| WindowsOS | [CMake](./WindowsOS/CMakeLists.txt) | 独立目标已配置，本系统编译与实机验证待做 |
+| WindowsOS | [CMake](./WindowsOS/CMakeLists.txt) | 已确认 [VMware 中的 Windows 11 Pro（ARM）](../../测试/README.md#clients)运行。Qt 客户端编译、启动与协作页加载待验 |
 | MacOS | [CMake](./MacOS/CMakeLists.txt) | 本机 ARM64 启动、加载实际协作页、WebRTC 与 WebAssembly 可用性、退出清理 |
 | AlibabaCloudLinux | [CMake](./AlibabaCloudLinux/CMakeLists.txt) | 独立目标已配置，本系统编译与实机验证待做 |
 | Debian | [CMake](./Debian/CMakeLists.txt) | 独立目标已配置，本系统编译与实机验证待做 |

@@ -41,7 +41,7 @@
 </div></section>
 <section id="quick"><div class="wrap columns">
   <div><h2>能做什么</h2><p>看屏、帮忙和停止，分别由谁决定？</p><a class="cta" href="/app/">打开网页体验版 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-  <div><details open><summary>对方能操作我的电脑吗？</summary><p>普通共享只能看。需要对方帮忙翻页时，可单独启动 Mac 演示助手，选择“预览”中的 PDF。你在电脑上确认后，对方可翻页和滚动 30 秒。随时收回，画面继续。</p></details><details><summary>我不想把整块屏幕给别人看。</summary><p>在浏览器里只选需要展示的窗口。确认前请先检查内容，收起可能弹出私人信息的通知。取消选择就不会开始共享。</p></details><details><summary>手机和电脑都能用吗？</summary><p>目前提供浏览器体验版，请用两端浏览器实测。手机能否发起屏幕共享取决于浏览器支持。下列原生端属于规划范围，尚未在这里提供安装包。</p></details><details><summary>客户支持团队怎么接入？</summary><p>可用 JobsRemoteKits 在自己的产品中接入共享会话。先打开独立演示，验证授权、收回和停止，再评估具体平台。</p></details>
+  <div><details open><summary>对方能操作我的电脑吗？</summary><p>普通共享只能看。需要对方帮忙翻页时，可单独启动 Mac 演示助手，选择“预览”中的 PDF。你在电脑上确认后，对方可翻页和滚动 30 秒。随时收回，画面继续。</p></details><details><summary>我不想把整块屏幕给别人看。</summary><p>在浏览器里只选需要展示的窗口。确认前请先检查内容，收起可能弹出私人信息的通知。取消选择就不会开始共享。</p></details><details><summary>手机和电脑都能用吗？</summary><p>iPhone 13 的 Safari 27.4 已通过 12 项同机 WebRTC 演练和 8 项离线检查。iOS 应用已在真机上启动，跨设备会话待验。手机能否共享系统屏幕取决于浏览器和系统权限。本站暂不提供原生安装包。</p></details><details><summary>客户支持团队怎么接入？</summary><p>可用 JobsRemoteKits 在自己的产品中接入共享会话。先打开独立演示，验证授权、收回和停止，再评估具体平台。</p></details>
   <h3>原生端规划</h3><p>iOS、Android、鸿蒙<br>WindowsOS、MacOS、Debian、AlibabaCloudLinux、RockyLinux、Ubuntu</p></div>
 </div></section>
 <section id="architecture"><div class="wrap columns">
@@ -63,7 +63,7 @@
       <div class="score-total">65<span>/100</span></div>
       <strong>通过 13 项 · <mark class="score-gap">待验 7 项</mark></strong>
       <p>评估屏幕共享开发预览版。连接测试在本机完成，<mark class="score-gap">公网表现待验。</mark></p>
-      <small>项目自评 · <time datetime="2026-12-22">2026-12-22</time> 复核<br>依据 12 月 20 至 21 日的验证记录</small>
+      <small>项目自评 · <time datetime="2026-12-22">2026-12-22</time> 复核<br>依据 12 月 20 至 22 日的验证记录</small>
     </div>
     <div class="score-list">
       <small>每个分项含 4 个验收点。通过得 5 分，待验得 0 分。展开查看依据。</small>
@@ -81,7 +81,7 @@
   </details>
       <details>
     <summary>客户端覆盖<span class="score-bar" aria-hidden="true"><i class="met"></i><i class="met"></i><i></i><i></i></span><span class="score-points"><mark class="score-gap">10/20</mark></span></summary>
-    <ul><li><b class="passed">通过</b>MacOS ARM64 的 Qt 客户端完成协作页加载与退出清理。</li><li><b class="passed">通过</b>iOS 27.3 模拟器完成安装、启动、明暗切换和退出。</li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">iOS、Android 和鸿蒙原生应用尚未完成真机会话。</mark></div></li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">WindowsOS 和四款 Linux 发行版尚未在目标系统启动。</mark></div></li></ul><small>依据 · 测试/README.md · 十端入口与应用验证</small>
+    <ul><li><b class="passed">通过</b>MacOS ARM64 的 Qt 客户端完成协作页加载与退出清理。</li><li><b class="passed">通过</b>iOS 27.3 模拟器完成安装、启动、明暗切换和退出。临时签名版在 iPhone 13 上两次启动成功。</li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">iOS、Android 和鸿蒙应用的跨设备真机会话待验。</mark></div></li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">Windows 和四款 Linux 发行版的 Qt 客户端仍待启动验证。</mark></div></li></ul><p>iPhone 13（iOS 27.4）的 Safari 通过 20 项检查，独立原生探针两轮各通过 24 项。VMware 已运行 Windows 11 Pro（ARM），尚未验证客户端会话。</p><small>依据 · 测试/README.md · 十端入口与应用验证</small>
   </details>
       <details>
     <summary>媒体负载<span class="score-bar" aria-hidden="true"><i class="met"></i><i></i><i></i><i></i></span><span class="score-points"><mark class="score-gap">5/20</mark></span></summary>

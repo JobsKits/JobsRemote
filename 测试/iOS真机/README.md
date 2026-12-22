@@ -19,13 +19,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：31（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：32（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-**2026-12-20 核对**　iPhone 13 真机上的 Safari 27.4 通过 20 项浏览器检查。独立原生宿主在 iOS 27.3 模拟器上按浅色和深色分别跑通 24 项，已用 [**Xcode**](https://developer.apple.com/xcode/) 27.3 编译真机目标。原生宿主仍缺对应描述文件，尚未安装到手机。
+**2026-12-22 真机复验**　iPhone 13 的 Safari 27.4 通过 20 项浏览器检查。[JobsRemote 应用](../../代码/项目代码/iOS/JobsRemoteApp.swift)已用 [**Xcode**](https://developer.apple.com/xcode/) 27.3 编译 iOS ARM64 目标。临时签名版在真机上两次启动成功。[独立探针](./DeviceResult.json)两轮各通过 24 项，未验证产品跨设备会话。
 
 ## 一、<span id="safari">真机 Safari · 20 项</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-[复验脚本](./Safari.mjs)通过 [**Safari WebDriver**](https://webkit.org/blog/9395/webdriver-is-coming-to-safari-in-ios-13/) 建立独立自动化会话，在 iOS 27.4 的 Safari 27.4 运行两组测试。[脱敏结果](./SafariResult.json)包含检查项和各源文件的摘要。历史报告保留采集时的相对路径，复核时将组件的 Core、Demo、Packages 映射到 `../../代码/项目依赖/JobsRemoteKits/代码/项目代码/`，将 Site 映射到 `../../代码/项目依赖/JobsRemoteKits/官网/`。目录迁移后未重新运行真机验收。
+[复验脚本](./Safari.mjs)通过 [**Safari WebDriver**](https://webkit.org/blog/9395/webdriver-is-coming-to-safari-in-ios-13/) 建立独立自动化会话，核实设备为 USB 连接的真机，在 iOS 27.4 的 Safari 27.4 运行两组测试。[脱敏结果](./SafariResult.json)包含 20 个检查名和 10 份输入文件的 SHA-256。路径以本目录为基准，迁移后复验的文件摘要与迁移前一致。
 
 | 范围 | 观察到的结果 |
 | --- | --- |
@@ -44,7 +44,7 @@ node Safari.mjs
 
 打开[测试工程](./JobsRemoteProbe.xcodeproj)，选择 `JobsRemoteProbe` 运行。启动后保持前台约 35 秒。顶部显示进度，全部通过时显示“本机回归通过 · 24 项”。失败时显示停止的检查名。工程使用本地[原生包](../../代码/项目依赖/JobsRemoteKits/代码/项目代码/Packages/Apple/README.md)和[练习页](../../代码/项目依赖/JobsRemoteKits/代码/接入示例/Web/Embedded/index.html)，没有网络、账号、摄像头、麦克风或录屏依赖。
 
-[模拟器结果](./SimulatorResult.json)保留检查名、两种外观与源码摘要。
+[真机结果](./DeviceResult.json)记录两次独立启动，每次均通过下表 24 项，16 项调用原生组件，8 项运行于 WKWebView。[模拟器结果](./SimulatorResult.json)保留 iOS 27.3 上的检查名、两种外观与源码摘要。
 
 | 范围 | 实际操作 | 通过条件 |
 | --- | --- | --- |
@@ -57,9 +57,10 @@ node Safari.mjs
 ## 三、<span id="device">原生真机条件与复验</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - **设备**　iPhone 13，iOS 27.4，已配对、开发者模式已开启。核实时设备未锁定，独立应用标识 `com.jobs.jobsremote.hardwareprobe` 未被占用。
-- **签名**　工程使用手动签名，未写入团队标识或证书。现有开发证书有效，未找到覆盖该应用和设备的描述文件。尝试下载已有文件无匹配。自动签名不能同时固定已存在的证书指纹，未启用自动创建。个人团队的签名管理范围见 [Apple 开发者账号说明](https://developer.apple.com/help/account/basics/about-your-developer-account)。
-- **复验**　在本机隔离副本选用现有开发证书及匹配的描述文件，先核对标识未被其它应用占用，再运行共享方案。设备上只安装自己的测试宿主。复验结束仅可移除本次新安装的测试副本。保留脱敏结果，禁止提交签名材料、团队或设备标识。
-- **影响**　没有在手机上安装、覆盖或移除应用，未新建证书。签名宿主本身不依赖网页检查器。
+- **签名**　产品和探针的原始标识均无匹配描述文件。在隔离副本内使用手机上未占用的既有 UI 测试标识，由 Xcode 选择本地开发签名，逐包核对内嵌描述文件与本机原件一致。未传入允许更新签名材料的选项，未新增登记或证书。个人团队的签名管理范围见 [Apple 开发者账号说明](https://developer.apple.com/help/account/basics/about-your-developer-account)。
+- **复验**　在本机隔离副本选用现有开发证书及匹配的描述文件，先核对标识未被其它应用占用，再运行共享方案。依次安装探针和产品测试副本，每次先确认目标标识空闲。复验结束仅可移除本次新安装的测试副本。保留脱敏结果，禁止提交签名材料、团队或设备标识。
+- **应用启动**　产品副本使用原始 Swift 源码，Debug ARM64 单可执行文件。两轮启动的进程标识不同，各轮第 2 秒和第 8 秒均查到同一 JobsRemote 进程。未验证原始标识签名、手势操作、可信 HTTPS 邀请加入或跨设备传输。
+- **清理**　探针和产品副本均在核对应用身份后卸载，并复查测试标识已空闲。未覆盖已有应用。原生探针本身不依赖网页检查器。
 
 在本目录运行下面的命令可先检查真机目标的编译与资源打包。该命令不签名、不安装。
 

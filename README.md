@@ -30,9 +30,9 @@ JobsRemote 让你把指定屏幕分享给一位受邀者。**普通共享只允�
 
 想让对方帮忙翻页，可在 Mac 上另开[演示助手](./代码/项目依赖/JobsRemoteKits/代码/项目代码/Packages/MacOS/README.md)，选择“预览”中的 PDF，在本机允许对方操作 30 秒。 想把能力接入自己的应用，请看 [JobsRemoteKits](./代码/项目依赖/JobsRemoteKits/README.md)。
 
-- **支持平台**　Web 版已在桌面 [**Chrome**](https://www.google.com/chrome/) 实测标签页共享，在 iPhone [**Safari**](https://www.apple.com/safari/) 实测同机双端演练。
-- **移动客户端**　[**iOS**](https://developer.apple.com/ios/) 17+ 已在模拟器启动，[**Android**](https://developer.android.com/) API 29+ 和 [**HarmonyOS**](https://developer.huawei.com/consumer/cn/) API 12+ 已生成未签名安装包。三端真机会话待验。
-- **桌面客户端**　[**MacOS**](https://www.apple.com/macos/) ARM64 已加载协作页。[**WindowsOS**](https://www.microsoft.com/windows/)、[**Ubuntu**](https://ubuntu.com/)、[**Debian**](https://www.debian.org/)、[**Rocky Linux**](https://rockylinux.org/) 和 [**Alibaba Cloud Linux**](https://www.alibabacloud.com/en/product/alibaba-cloud-linux) 已有[构建入口](./代码/项目代码/README.md#desktop)，待在各系统编译运行。
+- **支持平台**　Web 版已在桌面 [**Chrome**](https://www.google.com/chrome/) 实测标签页共享，在 iPhone 13 的 [**Safari**](https://www.apple.com/safari/) 27.4 通过[同机双端和离线演练共 20 项](./测试/iOS真机/README.md#safari)。
+- **移动客户端**　[**iOS**](https://developer.apple.com/ios/) 17+ 已在模拟器启动，[临时签名版](./测试/iOS真机/README.md#device)在 iPhone 13 上两次启动成功。[**Android**](https://developer.android.com/) API 29+ 和 [**HarmonyOS**](https://developer.huawei.com/consumer/cn/) API 12+ 已生成未签名安装包。三端跨设备真机会话待验。
+- **桌面客户端**　[**MacOS**](https://www.apple.com/macos/) ARM64 已加载协作页。[**WindowsOS**](https://www.microsoft.com/windows/)、[**Ubuntu**](https://ubuntu.com/)、[**Debian**](https://www.debian.org/)、[**Rocky Linux**](https://rockylinux.org/) 和 [**Alibaba Cloud Linux**](https://www.alibabacloud.com/en/product/alibaba-cloud-linux) 已有[构建入口](./代码/项目代码/README.md#desktop)。VMware 中已确认 Windows 11 Pro（ARM）运行，五个系统的 Qt 客户端[均待实测](./测试/README.md#clients)。
 
 - **只分享你选的画面。** 浏览器选择标签页、窗口或屏幕。确认数字后开始传输，不要求摄像头或麦克风。
 - **邀请只能用一次。** 对方打开链接并请求观看，双方通过通话或当面核对数字。遇到陌生请求可以直接停止。
