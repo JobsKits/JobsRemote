@@ -23,7 +23,7 @@
 
 **先做独立产品。** JobsRemote 面向最终用户，JobsRemoteKits 为可独立接入的开发组件。用户确认现阶段启动开发。JobsIM 继续打磨基础版，成熟且进入标准版后才安排接入。两条产品线不共享工作目录、构建产物或分支操作。
 
-[需求与开发评审](../需求/项目需求与开发评审/README.md) · [独立演练](../代码/项目依赖/JobsRemoteKits/代码/接入示例/Web/README.md) · [验证记录](../测试/README.md) · [应用资产](../项目相关报告/资产盘点/README.md)
+[需求与开发评审](../需求/项目需求与开发评审/README.md) · [独立演练](../代码/项目依赖/JobsRemoteKits/代码/接入示例/Web/README.md) · [验证记录](../测试/README.md) · [应用资产](../.项目相关报告/资产盘点/README.md)
 
 ## 一、<span id="order">交付次序</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

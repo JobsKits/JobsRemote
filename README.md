@@ -8,9 +8,10 @@
 <summary>📚 目录（点击展开 / 收起）</summary>
 
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
-- [一、本机体验](#start)
-- [二、模块与核心流程](#flow)
-- [三、依赖与运行条件](#dependencies)
+- [一、共享与控制权限](#product-capabilities)
+- [二、本机体验](#start)
+- [三、模块与核心流程](#flow)
+- [四、依赖与运行条件](#dependencies)
 
 </details>
 <!-- jobs-toc:end -->
@@ -19,20 +20,27 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：175（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：177（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-JobsRemote 让你把指定屏幕分享给一位受邀者。**普通共享只允许观看。** 想让对方帮忙翻页，可在 Mac 上另开[演示助手](./代码/项目依赖/JobsRemoteKits/代码/项目代码/Packages/MacOS/README.md)，选择“预览”中的 PDF，在本机允许对方操作 30 秒。 想把能力接入自己的应用，请看 [JobsRemoteKits](./代码/项目依赖/JobsRemoteKits/README.md)。
+JobsRemote 让你把指定屏幕分享给一位受邀者。**普通共享只允许观看。**
+
+**支持平台**　可在浏览器体验。MacOS 已加载协作页，iOS、Android 和鸿蒙真机会话待验。Windows、Ubuntu、Debian、Rocky Linux 和 Alibaba Cloud Linux 提供构建入口。
+
+## 一、<span id="product-capabilities">共享与控制权限</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+想让对方帮忙翻页，可在 Mac 上另开[演示助手](./代码/项目依赖/JobsRemoteKits/代码/项目代码/Packages/MacOS/README.md)，选择“预览”中的 PDF，在本机允许对方操作 30 秒。 想把能力接入自己的应用，请看 [JobsRemoteKits](./代码/项目依赖/JobsRemoteKits/README.md)。
 
 - **支持平台**　Web 版已在桌面 [**Chrome**](https://www.google.com/chrome/) 实测标签页共享，在 iPhone [**Safari**](https://www.apple.com/safari/) 实测同机双端演练。
 - **移动客户端**　[**iOS**](https://developer.apple.com/ios/) 17+ 已在模拟器启动，[**Android**](https://developer.android.com/) API 29+ 和 [**HarmonyOS**](https://developer.huawei.com/consumer/cn/) API 12+ 已生成未签名安装包。三端真机会话待验。
 - **桌面客户端**　[**MacOS**](https://www.apple.com/macos/) ARM64 已加载协作页。[**WindowsOS**](https://www.microsoft.com/windows/)、[**Ubuntu**](https://ubuntu.com/)、[**Debian**](https://www.debian.org/)、[**Rocky Linux**](https://rockylinux.org/) 和 [**Alibaba Cloud Linux**](https://www.alibabacloud.com/en/product/alibaba-cloud-linux) 已有[构建入口](./代码/项目代码/README.md#desktop)，待在各系统编译运行。
+
 - **只分享你选的画面。** 浏览器选择标签页、窗口或屏幕。确认数字后开始传输，不要求摄像头或麦克风。
 - **邀请只能用一次。** 对方打开链接并请求观看，双方通过通话或当面核对数字。遇到陌生请求可以直接停止。
 - **练习时随时收回。** 允许后对方可在练习画布上移动光标，30 秒后恢复只看。停止共享会关闭连接并清屏。
 
 [接入示例](./代码/接入示例/README.md) · [产品构建与发布](./.github/Distribution/README.md) · [产品官网](./官网/README.md) · [开发者官网](./代码/项目依赖/JobsRemoteKits/官网/README.md) · [功能边界与排期](./TODO/TODO.md) · [验证结果](./测试/README.md)
 
-## 一、<span id="start">本机体验</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 二、<span id="start">本机体验</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 **首次从源码检出**　按[工具链说明](./代码/项目依赖/JobsRemoteKits/代码/项目代码/Core/README.md#build)准备 Rust 1.95.0、LLVM 和 Node.js，以下命令从本项目根目录执行。首次安装目标标准库需要网络，已安装时可跳过第一行。
 
@@ -236,7 +244,7 @@ flowchart TD
 
 </details>
 
-## 二、<span id="flow">模块与核心流程</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 三、<span id="flow">模块与核心流程</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 **前端**　[产品页面](./代码/项目代码/Web/App.mjs)负责发起和应答。演练和产品共用[浏览器组件](./代码/项目依赖/JobsRemoteKits/代码/项目代码/Packages/Web/README.md)。页面不保存画面、会话许可或历史输入。
 
@@ -267,7 +275,7 @@ flowchart LR
     B -->|授权请求及操作| A
 ```
 
-## 三、<span id="dependencies">依赖与运行条件</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 四、<span id="dependencies">依赖与运行条件</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 环节 | 已核验组合 | 声明与用途 |
 | --- | --- | --- |

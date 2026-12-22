@@ -8,7 +8,8 @@
 <summary>📚 目录（点击展开 / 收起）</summary>
 
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
-- [一、跨设备验证条件](#https)
+- [一、本机启动与端口选择](#%E6%9C%AC%E6%9C%BA%E5%90%AF%E5%8A%A8%E4%B8%8E%E7%AB%AF%E5%8F%A3%E9%80%89%E6%8B%A9)
+- [二、跨设备验证条件](#https)
 
 </details>
 <!-- jobs-toc:end -->
@@ -17,7 +18,11 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：20（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+本页说明如何在本机运行 JobsRemote 浏览器端，以及跨设备验证需要满足的条件。
+
+## 一、<span id="本机启动与端口选择">本机启动与端口选择</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 首次检出源码请先[构建浏览器模块](../README.md#start)。在项目根执行 `node 部署/Serve.mjs`，默认仅监听本机回环地址，端口 4280。打开终端打印的 `/app/`。另一窗口打开邀请，分别点「请求观看」和「允许观看」。使用独立组件时也可以仅运行 `node 代码/项目依赖/JobsRemoteKits/代码/接入示例/Web/Preview.mjs`，默认本机端口 4281。
 
@@ -34,7 +39,7 @@ flowchart LR
 
 端口被占用时不结束已有程序。使用 `PORT=4282 node 部署/Serve.mjs` 更换本机端口。预览不安装系统服务。退出时先停共享，再用 Ctrl+C 关闭前台服务，临时房间随进程释放。浏览器离开会主动结束共享。无业务数据库需要迁移或清空。
 
-## 一、<span id="https">跨设备验证条件</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+## 二、<span id="https">跨设备验证条件</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 [服务入口](./Serve.mjs)可读取 `JR_ORIGIN`、`JR_KEY`、`JR_CERT`。仅在受控测试网显式传入完整 HTTPS 来源（含端口）、私钥与证书路径。主机名须能绑定到本机，客户端需信任该证书。不要在项目中存放密钥。默认回环地址只能给同一台电脑上的浏览器使用。
 

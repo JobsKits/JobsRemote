@@ -11,8 +11,14 @@
 <body id="top" class="product">
 <header><div class="wrap row">
 <a class="logo" href="#top"><img width="36" height="36" alt="" src="./Mark.svg">JobsRemote</a>
-<nav><a href="#steps">使用方法</a><a href="#quick">能做什么</a><a href="#architecture">技术说明</a></nav>
-<a class="peer" href="/kits/">JobsRemoteKits <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+<nav aria-label="主要导航">
+  <a href="#steps">从邀请到看见，只需三步</a>
+  <a href="#quick">能做什么</a>
+  <a href="#architecture">技术说明</a>
+  <a href="#engineering-score">工程评分</a>
+  <a href="#databases">数据库与版本</a>
+</nav>
+<a class="peer" href="/kits/" target="_blank" rel="noopener">JobsRemoteKits <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -51,6 +57,38 @@
   <p>在 JobsRemote 根目录运行 <code>node 部署/Serve.mjs</code>，使用终端显示的本机地址。跨设备分享屏幕需另行配置可信 HTTPS 和网络访问。</p>
   </div>
 </div></section>
+<section id="engineering-score" aria-labelledby="score-title"><div class="wrap columns">
+    <div>
+      <h2 id="score-title">工程评分</h2>
+      <div class="score-total">65<span>/100</span></div>
+      <strong>通过 13 项 · <mark class="score-gap">待验 7 项</mark></strong>
+      <p>评估屏幕共享开发预览版。连接测试在本机完成，<mark class="score-gap">公网表现待验。</mark></p>
+      <small>项目自评 · <time datetime="2026-12-22">2026-12-22</time> 复核<br>依据 12 月 20 至 21 日的验证记录</small>
+    </div>
+    <div class="score-list">
+      <small>每个分项含 4 个验收点。通过得 5 分，待验得 0 分。展开查看依据。</small>
+      <details>
+    <summary>邀请与共享<span class="score-bar" aria-hidden="true"><i class="met"></i><i class="met"></i><i class="met"></i><i class="met"></i></span><span class="score-points">20/20</span></summary>
+    <ul><li><b class="passed">通过</b>同一份邀请只能领取一次。</li><li><b class="passed">通过</b>信令服务拒绝角色不符的请求。</li><li><b class="passed">通过</b>Chrome 选择真实标签页后，观看者只能看画面。</li><li><b class="passed">通过</b>共享端停止后，观看端清空画面。</li></ul><small>依据 · 测试/README.md · 信令、浏览器</small>
+  </details>
+      <details>
+    <summary>操作权限<span class="score-bar" aria-hidden="true"><i class="met"></i><i class="met"></i><i class="met"></i><i></i></span><span class="score-points"><mark class="score-gap">15/20</mark></span></summary>
+    <ul><li><b class="passed">通过</b>练习桌面收回控制后，视频轨道保持不变。</li><li><b class="passed">通过</b>iPhone 13 Safari 同机演练中，控制权在 30 秒后到期。</li><li><b class="passed">通过</b>MacOS 演示助手经本机授权后，可翻页和滚动指定 PDF。</li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">演示助手只支持指定 PDF，通用桌面操作尚未开放。</mark></div></li></ul><small>依据 · 测试/README.md · 浏览器、iOS、MacOS</small>
+  </details>
+      <details>
+    <summary>连接与恢复<span class="score-bar" aria-hidden="true"><i class="met"></i><i class="met"></i><i class="met"></i><i></i></span><span class="score-points"><mark class="score-gap">15/20</mark></span></summary>
+    <ul><li><b class="passed">通过</b>本机两端 Chrome 在自动模式下选中直连。</li><li><b class="passed">通过</b>移除直连候选后，两端通过本机 TURN 中继接通。</li><li><b class="passed">通过</b>强制中继时，错误的凭据无法建立连接。</li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">尚未验证会话中途断网后的自动恢复。</mark></div></li></ul><small>依据 · 测试/README.md · 媒体转发</small>
+  </details>
+      <details>
+    <summary>客户端覆盖<span class="score-bar" aria-hidden="true"><i class="met"></i><i class="met"></i><i></i><i></i></span><span class="score-points"><mark class="score-gap">10/20</mark></span></summary>
+    <ul><li><b class="passed">通过</b>MacOS ARM64 的 Qt 客户端完成协作页加载与退出清理。</li><li><b class="passed">通过</b>iOS 27.3 模拟器完成安装、启动、明暗切换和退出。</li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">iOS、Android 和鸿蒙原生应用尚未完成真机会话。</mark></div></li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">WindowsOS 和四款 Linux 发行版尚未在目标系统启动。</mark></div></li></ul><small>依据 · 测试/README.md · 十端入口与应用验证</small>
+  </details>
+      <details>
+    <summary>媒体负载<span class="score-bar" aria-hidden="true"><i class="met"></i><i></i><i></i><i></i></span><span class="score-points"><mark class="score-gap">5/20</mark></span></summary>
+    <ul><li><b class="passed">通过</b>本机中继同时连接 4 对 Chrome 端点，30 秒内各对视频帧计数均有增长。</li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">30 秒短测尚不能证明长时间共享稳定。</mark></div></li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">尚无异地公网的首帧与输入延迟记录。</mark></div></li><li><b><mark class="score-gap">待验</mark></b><div><mark class="score-gap">尚未测量持续共享时的设备发热与耗电。</mark></div></li></ul><small>依据 · 测试/README.md · 并发短测、后续实测</small>
+  </details>
+    </div>
+  </div></section>
 
 <section id="databases"><div class="wrap columns">
   <h2>数据库与版本</h2><div>
@@ -61,6 +99,6 @@
   </div>
 </div></section>
 </main>
-<footer id="bottom"><div class="wrap row"><a class="logo" href="#top"><img width="36" height="36" alt="" src="./Mark.svg">JobsRemote</a><a href="/kits/">JobsRemoteKits</a><a href="/app/">打开网页体验版</a></div></footer>
+<footer id="bottom"><div class="wrap row"><a class="logo" href="#top"><img width="36" height="36" alt="" src="./Mark.svg">JobsRemote</a><a href="/kits/" target="_blank" rel="noopener">JobsRemoteKits</a><a href="/app/">打开网页体验版</a></div></footer>
 <aside aria-label="页面定位" hidden><a href="#top" aria-label="回到顶部"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a href="#bottom" aria-label="到底部"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></aside>
 </body></html>
